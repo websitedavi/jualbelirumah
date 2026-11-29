@@ -68,3 +68,25 @@ menuToggle.addEventListener('click', () => {
 });
 mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mainNav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }));
 applyFilters();
+
+// Light/dark theme with remembered visitor preference.
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('.theme-icon');
+const themeLabel = themeToggle.querySelector('.theme-label');
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === 'dark';
+  themeIcon.textContent = dark ? '☀' : '☾';
+  themeLabel.textContent = dark ? 'Terang' : 'Gelap';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeToggle.setAttribute('aria-label', dark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+  themeToggle.title = dark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap';
+}
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem('jualbelirumah-theme') || 'light'; } catch (error) {}
+applyTheme(savedTheme);
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(nextTheme);
+  try { localStorage.setItem('jualbelirumah-theme', nextTheme); } catch (error) {}
+});
